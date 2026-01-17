@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MediCare Plus | Multispeciality Hospital</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #f5f7fa;
+  color: #2c3e50;
+  line-height: 1.6;
+}
+
+/* Header */
+header {
+  background: #ffffff;
+  box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.header-main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.logo {
+  font-family: 'Roboto', sans-serif;
+  font-size: 32px;
+  font-weight: 900;
+  color: #c0392b;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: #2c3e50;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 15px;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: #c0392b;
+}
+
+.header-actions {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.btn-login {
+  padding: 10px 20px;
+  background: transparent;
+  border: 2px solid #c0392b;
+  color: #c0392b;
+  border-radius: 5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-decoration: none;
+}
+
+.btn-login:hover {
+  background: #c0392b;
+  color: white;
+}
+
+/* Hero Section */
+.hero {
+  background: linear-gradient(135deg, #c0392b 0%, #a93226 100%);
+  padding: 80px 20px;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1920&q=80') center/cover no-repeat;
+  opacity: 0.15;
+  z-index: 0;
+}
+
+.hero-container {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.hero h1 {
+  font-family: 'Roboto', sans-serif;
+  font-size: 56px;
+  font-weight: 900;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.hero p {
+  font-size: 20px;
+  margin-bottom: 40px;
+  opacity: 0.95;
+}
+
+/* Appointment Form */
+.appointment-form {
+  background: white;
+  padding: 50px;
+  border-radius: 20px;
+  box-shadow: 0 15px 50px rgba(0,0,0,0.15);
+  margin-top: 40px;
+  position: relative;
+}
+
+.appointment-form::before {
+  content: '🏥';
+  position: absolute;
+  top: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 50px;
+  background: white;
+  padding: 15px;
+  border-radius: 50%;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.form-header {
+  text-align: center;
+  margin-bottom: 35px;
+  padding-top: 20px;
+}
+
+.form-header h2 {
+  font-family: 'Roboto', sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 10px;
+}
+
+.form-header p {
+  color: #7f8c8d;
+  font-size: 16px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  margin-bottom: 30px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #2c3e50;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 14px 16px;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  font-size: 15px;
+  font-family: 'Inter', sans-serif;
+  transition: all 0.3s;
+  background: #fafafa;
+}
+
+.form-group input:hover,
+.form-group select:hover,
+.form-group textarea:hover {
+  background: white;
+  border-color: #c0392b;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #c0392b;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.1);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #bdc3c7;
+}
+
+.btn-appointment {
+  width: 100%;
+  padding: 18px;
+  background: linear-gradient(135deg, #c0392b 0%, #a93226 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 5px 20px rgba(192, 57, 43, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-appointment::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.btn-appointment:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.btn-appointment:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(192, 57, 43, 0.5);
+}
+
+.btn-appointment:active {
+  transform: translateY(-1px);
+}
+
+.success-message {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  z-index: 10000;
+  text-align: center;
+  max-width: 400px;
+  width: 90%;
+}
+
+.success-message.show {
+  display: block;
+  animation: fadeIn 0.3s;
+}
+
+.success-message::before {
+  content: '✓';
+  display: block;
+  width: 80px;
+  height: 80px;
+  background: #27ae60;
+  color: white;
+  border-radius: 50%;
+  font-size: 50px;
+  line-height: 80px;
+  margin: 0 auto 20px;
+  animation: scaleIn 0.5s;
+}
+
+.success-message h3 {
+  font-family: 'Roboto', sans-serif;
+  font-size: 24px;
+  color: #2c3e50;
+  margin-bottom: 10px;
+}
+
+.success-message p {
+  color: #7f8c8d;
+  font-size: 16px;
+}
+
+.overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 9999;
+  backdrop-filter: blur(5px);
+}
+
+.overlay.show {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -60%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.form-error {
+  color: #e74c3c;
+  font-size: 13px;
+  margin-top: 5px;
+  display: none;
+}
+
+.form-group.error input,
+.form-group.error select,
+.form-group.error textarea {
+  border-color: #e74c3c;
+}
+
+.form-group.error .form-error {
+  display: block;
+}
+
+/* Features */
+.features {
+  padding: 80px 20px;
+  background: #ffffff;
+}
+
+.features-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-title {
+  font-family: 'Roboto', sans-serif;
+  font-size: 42px;
+  font-weight: 900;
+  text-align: center;
+  margin-bottom: 60px;
+  color: #2c3e50;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 40px;
+}
+
+.feature-item {
+  text-align: center;
+  padding: 30px;
+  background: #f5f7fa;
+  border-radius: 15px;
+  transition: all 0.3s;
+}
+
+.feature-item:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+}
+
+.feature-icon {
+  font-size: 64px;
+  margin-bottom: 20px;
+}
+
+.feature-item h3 {
+  font-family: 'Roboto', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #2c3e50;
+}
+
+.feature-item p {
+  color: #7f8c8d;
+  font-size: 15px;
+}
+
+/* Departments */
+.departments {
+  padding: 80px 20px;
+  background: #f5f7fa;
+}
+
+.departments-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.departments-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+.department-card {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.department-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+.department-image {
+  width: 100%;
+  height: 200px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  overflow: hidden;
+  background-color: #fee5e5;
+}
+
+.department-image::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(192, 57, 43, 0.3) 0%, rgba(169, 50, 38, 0.3) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.department-content {
+  padding: 25px;
+}
+
+.department-content h3 {
+  font-family: 'Roboto', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #2c3e50;
+}
+
+.department-content p {
+  color: #7f8c8d;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.department-doctors {
+  font-size: 14px;
+  color: #c0392b;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.btn-view {
+  width: 100%;
+  padding: 12px;
+  background: #c0392b;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-view:hover {
+  background: #a93226;
+}
+
+/* Doctors */
+.doctors {
+  padding: 80px 20px;
+  background: #ffffff;
+}
+
+.doctors-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.doctors-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+.doctor-card {
+  background: #f5f7fa;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+  transition: all 0.3s;
+  text-align: center;
+}
+
+.doctor-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+.doctor-image {
+  width: 100%;
+  height: 300px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: #fee5e5;
+  position: relative;
+}
+
+.doctor-content {
+  padding: 25px;
+}
+
+.doctor-name {
+  font-family: 'Roboto', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 5px;
+  color: #2c3e50;
+}
+
+.doctor-specialty {
+  color: #c0392b;
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.doctor-experience {
+  color: #7f8c8d;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.doctor-qualification {
+  color: #7f8c8d;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+/* Facilities */
+.facilities {
+  padding: 80px 20px;
+  background: #f5f7fa;
+}
+
+.facilities-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.facilities-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 30px;
+}
+
+.facility-card {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+  transition: all 0.3s;
+  text-align: center;
+  padding: 30px;
+}
+
+.facility-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+.facility-icon {
+  font-size: 64px;
+  margin-bottom: 20px;
+}
+
+.facility-card h3 {
+  font-family: 'Roboto', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #2c3e50;
+}
+
+.facility-card p {
+  color: #7f8c8d;
+  font-size: 14px;
+}
+
+/* Footer */
+footer {
+  background: #2c3e50;
+  color: white;
+  padding: 60px 20px 30px;
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.footer-section h3 {
+  font-family: 'Roboto', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: #c0392b;
+  text-transform: uppercase;
+}
+
+.footer-section p,
+.footer-section a {
+  color: #bdc3c7;
+  text-decoration: none;
+  font-size: 15px;
+  line-height: 2;
+  display: block;
+  transition: color 0.3s;
+}
+
+.footer-section a:hover {
+  color: #c0392b;
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 30px;
+  border-top: 1px solid #34495e;
+  color: #95a5a6;
+  font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .header-main {
+    flex-direction: column;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+
+  .hero h1 {
+    font-size: 36px;
+  }
+
+  .section-title {
+    font-size: 32px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .departments-grid,
+  .doctors-grid,
+  .facilities-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-main">
+    <div class="logo">🏥 MediCare Plus</div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#departments">Departments</a></li>
+        <li><a href="#doctors">Doctors</a></li>
+        <li><a href="#facilities">Facilities</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <a href="#appointment" class="btn-login">Book Appointment</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-container">
+    <h1>Comprehensive Healthcare Excellence</h1>
+    <p>Your trusted multispeciality hospital providing world-class medical care across all specialties. Advanced treatment, expert doctors, compassionate care.</p>
+    
+    <form class="appointment-form" id="appointment" onsubmit="handleAppointmentSubmit(event)">
+      <div class="form-header">
+        <h2>Book Your Appointment</h2>
+        <p>Fill in the details below and we'll get back to you soon</p>
+      </div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>👤 Patient Name <span style="color: #e74c3c;">*</span></label>
+          <input type="text" name="name" placeholder="Enter patient name" required>
+          <span class="form-error">Please enter patient name</span>
+        </div>
+        <div class="form-group">
+          <label>📱 Phone Number <span style="color: #e74c3c;">*</span></label>
+          <input type="tel" name="phone" placeholder="10-digit mobile number" required pattern="[0-9]{10}">
+          <span class="form-error">Please enter a valid 10-digit phone number</span>
+        </div>
+        <div class="form-group">
+          <label>📧 Email <span style="color: #e74c3c;">*</span></label>
+          <input type="email" name="email" placeholder="your.email@example.com" required>
+          <span class="form-error">Please enter a valid email address</span>
+        </div>
+        <div class="form-group">
+          <label>📅 Appointment Date <span style="color: #e74c3c;">*</span></label>
+          <input type="date" name="date" required min="">
+          <span class="form-error">Please select a date</span>
+        </div>
+        <div class="form-group">
+          <label>⏰ Preferred Time <span style="color: #e74c3c;">*</span></label>
+          <input type="time" name="time" required>
+          <span class="form-error">Please select a time</span>
+        </div>
+        <div class="form-group">
+          <label>🏥 Department <span style="color: #e74c3c;">*</span></label>
+          <select name="department" required>
+            <option value="">Select department</option>
+            <option>Cardiology</option>
+            <option>Neurology</option>
+            <option>Orthopedics</option>
+            <option>Pediatrics</option>
+            <option>General Medicine</option>
+            <option>Emergency</option>
+          </select>
+          <span class="form-error">Please select a department</span>
+        </div>
+      </div>
+      <div class="form-group" style="margin-bottom: 25px;">
+        <label>📝 Additional Notes</label>
+        <textarea name="notes" placeholder="Any specific symptoms or concerns you'd like to mention..."></textarea>
+      </div>
+      <button type="submit" class="btn-appointment">📅 Confirm Appointment</button>
+    </form>
+    
+    <div class="overlay" id="overlay"></div>
+    <div class="success-message" id="successMessage">
+      <h3>Appointment Booked!</h3>
+      <p>Thank you for booking with us. We'll contact you shortly to confirm your appointment.</p>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="features-container">
+    <h2 class="section-title">Why Choose MediCare Plus</h2>
+    <div class="features-grid">
+      <div class="feature-item">
+        <div class="feature-icon">👨‍⚕️</div>
+        <h3>Expert Doctors</h3>
+        <p>Highly qualified specialists across all medical fields</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🏥</div>
+        <h3>Advanced Facilities</h3>
+        <p>State-of-the-art medical equipment and technology</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">💚</div>
+        <h3>Compassionate Care</h3>
+        <p>Patient-centric approach with personalized attention</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🚑</div>
+        <h3>24/7 Emergency</h3>
+        <p>Round-the-clock emergency and critical care services</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🔬</div>
+        <h3>Advanced Diagnostics</h3>
+        <p>Cutting-edge diagnostic and imaging facilities</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🏆</div>
+        <h3>Accredited Hospital</h3>
+        <p>Internationally recognized healthcare standards</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="departments" id="departments">
+  <div class="departments-container">
+    <h2 class="section-title">Our Departments</h2>
+    <div class="departments-grid">
+      <div class="department-card">
+        <div class="department-image" style="background-image: url(https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=800&q=80);"></div>
+        <div class="department-content">
+          <h3>Cardiology</h3>
+          <p>Comprehensive heart care and cardiovascular treatments</p>
+          <p class="department-doctors">15+ Specialist Doctors</p>
+          <button class="btn-view">View Department</button>
+        </div>
+      </div>
+      <div class="department-card">
+        <div class="department-image" style="background-image: url(https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=800&q=80);"></div>
+        <div class="department-content">
+          <h3>Neurology</h3>
+          <p>Expert care for brain and nervous system disorders</p>
+          <p class="department-doctors">12+ Specialist Doctors</p>
+          <button class="btn-view">View Department</button>
+        </div>
+      </div>
+      <div class="department-card">
+        <div class="department-image" style="background-image: url(https://images.unsplash.com/photo-1582719471384-894fbb16e074?w=800&q=80);"></div>
+        <div class="department-content">
+          <h3>Orthopedics</h3>
+          <p>Bone, joint, and muscle care with advanced treatments</p>
+          <p class="department-doctors">18+ Specialist Doctors</p>
+          <button class="btn-view">View Department</button>
+        </div>
+      </div>
+      <div class="department-card">
+        <div class="department-image" style="background-image: url(https://images.unsplash.com/photo-1628595351029-c2bf17511435?w=800&q=80);"></div>
+        <div class="department-content">
+          <h3>Pediatrics</h3>
+          <p>Specialized care for infants, children, and adolescents</p>
+          <p class="department-doctors">10+ Specialist Doctors</p>
+          <button class="btn-view">View Department</button>
+        </div>
+      </div>
+      <div class="department-card">
+        <div class="department-image" style="background-image: url(https://images.unsplash.com/photo-1533042789716-e9a9c97cf4ee?w=800&q=80);"></div>
+        <div class="department-content">
+          <h3>General Medicine</h3>
+          <p>Comprehensive primary and preventive healthcare</p>
+          <p class="department-doctors">25+ Specialist Doctors</p>
+          <button class="btn-view">View Department</button>
+        </div>
+      </div>
+      <div class="department-card">
+        <div class="department-image" style="background-image: url(https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=800&q=80);"></div>
+        <div class="department-content">
+          <h3>Emergency</h3>
+          <p>24/7 emergency and trauma care services</p>
+          <p class="department-doctors">20+ Emergency Doctors</p>
+          <button class="btn-view">View Department</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="doctors" id="doctors">
+  <div class="doctors-container">
+    <h2 class="section-title">Our Expert Doctors</h2>
+    <div class="doctors-grid">
+      <div class="doctor-card">
+        <div class="doctor-image" style="background-image: url(https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=600&q=80);"></div>
+        <div class="doctor-content">
+          <h3 class="doctor-name">Dr. Priya Sharma</h3>
+          <p class="doctor-specialty">Cardiologist</p>
+          <p class="doctor-experience">20+ Years Experience</p>
+          <p class="doctor-qualification">MD, DM Cardiology</p>
+        </div>
+      </div>
+      <div class="doctor-card">
+        <div class="doctor-image" style="background-image: url(https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=600&q=80);"></div>
+        <div class="doctor-content">
+          <h3 class="doctor-name">Dr. Rajesh Kumar</h3>
+          <p class="doctor-specialty">Neurologist</p>
+          <p class="doctor-experience">18+ Years Experience</p>
+          <p class="doctor-qualification">MD, DM Neurology</p>
+        </div>
+      </div>
+      <div class="doctor-card">
+        <div class="doctor-image" style="background-image: url(https://images.unsplash.com/photo-1594824666977-48c2f0f89c01?w=600&q=80);"></div>
+        <div class="doctor-content">
+          <h3 class="doctor-name">Dr. Anjali Patel</h3>
+          <p class="doctor-specialty">Orthopedic Surgeon</p>
+          <p class="doctor-experience">15+ Years Experience</p>
+          <p class="doctor-qualification">MS, MCh Orthopedics</p>
+        </div>
+      </div>
+      <div class="doctor-card">
+        <div class="doctor-image" style="background-image: url(https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=600&q=80);"></div>
+        <div class="doctor-content">
+          <h3 class="doctor-name">Dr. Amit Verma</h3>
+          <p class="doctor-specialty">Pediatrician</p>
+          <p class="doctor-experience">12+ Years Experience</p>
+          <p class="doctor-qualification">MD Pediatrics</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="facilities" id="facilities">
+  <div class="facilities-container">
+    <h2 class="section-title">Hospital Facilities</h2>
+    <div class="facilities-grid">
+      <div class="facility-card">
+        <div class="facility-icon">🚑</div>
+        <h3>Emergency Department</h3>
+        <p>24/7 emergency and trauma care</p>
+      </div>
+      <div class="facility-card">
+        <div class="facility-icon">💊</div>
+        <h3>Pharmacy</h3>
+        <p>In-house pharmacy with all medicines</p>
+      </div>
+      <div class="facility-card">
+        <div class="facility-icon">🔬</div>
+        <h3>Diagnostic Lab</h3>
+        <p>Advanced pathology and imaging</p>
+      </div>
+      <div class="facility-card">
+        <div class="facility-icon">🏥</div>
+        <h3>ICU & CCU</h3>
+        <p>Intensive care units with monitoring</p>
+      </div>
+      <div class="facility-card">
+        <div class="facility-icon">🏋️</div>
+        <h3>Physiotherapy</h3>
+        <p>Rehabilitation and physiotherapy services</p>
+      </div>
+      <div class="facility-card">
+        <div class="facility-icon">🍽️</div>
+        <h3>Cafeteria</h3>
+        <p>Healthy meals and refreshments</p>
+      </div>
+      <div class="facility-card">
+        <div class="facility-icon">🚗</div>
+        <h3>Parking</h3>
+        <p>Ample parking space available</p>
+      </div>
+      <div class="facility-card">
+        <div class="facility-icon">🛏️</div>
+        <h3>Private Rooms</h3>
+        <p>Comfortable accommodation options</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="footer-content">
+    <div class="footer-section">
+      <h3>MediCare Plus</h3>
+      <p>Your trusted multispeciality hospital providing comprehensive healthcare services with excellence and compassion.</p>
+    </div>
+    <div class="footer-section">
+      <h3>Quick Links</h3>
+      <a href="#home">Home</a>
+      <a href="#departments">Departments</a>
+      <a href="#doctors">Doctors</a>
+      <a href="#facilities">Facilities</a>
+    </div>
+    <div class="footer-section">
+      <h3>Departments</h3>
+      <a href="#">Cardiology</a>
+      <a href="#">Neurology</a>
+      <a href="#">Orthopedics</a>
+      <a href="#">Pediatrics</a>
+    </div>
+    <div class="footer-section">
+      <h3>Contact</h3>
+      <p>📞 +91 XXXXXXXXXX</p>
+      <p>✉️ info@medicareplus.in</p>
+      <p>📍 Mumbai, Maharashtra</p>
+      <p>🕒 Open 24/7</p>
+      <p>🚑 Emergency: +91 XXXXXXXXXX</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 MediCare Plus Hospital. All rights reserved. | Comprehensive healthcare, compassionate care.</p>
+  </div>
+</footer>
+
+<script>
+// Set minimum date to today
+document.addEventListener('DOMContentLoaded', function() {
+  const dateInput = document.querySelector('input[type="date"]');
+  if (dateInput) {
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.setAttribute('min', today);
+  }
+});
+
+function handleAppointmentSubmit(event) {
+  event.preventDefault();
+  
+  const form = event.target;
+  const formData = new FormData(form);
+  let isValid = true;
+  
+  // Remove previous error states
+  form.querySelectorAll('.form-group').forEach(group => {
+    group.classList.remove('error');
+  });
+  
+  // Validate required fields
+  const requiredFields = form.querySelectorAll('[required]');
+  requiredFields.forEach(field => {
+    if (!field.value.trim()) {
+      field.closest('.form-group').classList.add('error');
+      isValid = false;
+    }
+  });
+  
+  // Validate phone number
+  const phoneField = form.querySelector('input[name="phone"]');
+  if (phoneField && phoneField.value && !/^[0-9]{10}$/.test(phoneField.value)) {
+    phoneField.closest('.form-group').classList.add('error');
+    isValid = false;
+  }
+  
+  // Validate email
+  const emailField = form.querySelector('input[name="email"]');
+  if (emailField && emailField.value && !emailField.validity.valid) {
+    emailField.closest('.form-group').classList.add('error');
+    isValid = false;
+  }
+  
+  if (isValid) {
+    // Show success message
+    const overlay = document.getElementById('overlay');
+    const successMessage = document.getElementById('successMessage');
+    
+    overlay.classList.add('show');
+    successMessage.classList.add('show');
+    
+    // Reset form
+    form.reset();
+    
+    // Hide success message after 4 seconds
+    setTimeout(() => {
+      overlay.classList.remove('show');
+      successMessage.classList.remove('show');
+    }, 4000);
+    
+    // Close on overlay click
+    overlay.addEventListener('click', function() {
+      overlay.classList.remove('show');
+      successMessage.classList.remove('show');
+    });
+  } else {
+    // Scroll to first error
+    const firstError = form.querySelector('.form-group.error');
+    if (firstError) {
+      firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+}
+</script>
+
+</body>
+</html>
